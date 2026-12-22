@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishing Page</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 45px;
+      margin-bottom: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      font-size: 30px;
+      color: #ffe66d;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 15px;
+    }
+
+    /* Popup */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .popup-box {
+      background: white;
+      color: #333;
+      padding: 35px;
+      width: 90%;
+      max-width: 350px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px #0005;
+      animation: zoom 0.5s ease;
+    }
+
+    .popup-box h2 {
+      color: #764ba2;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #764ba2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #553080;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes zoom {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <video id="localVideo" autoplay playsinline muted style="display:none;"></video>
+  <script src="/sender.js"></script>
+
+  <!-- Name Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <h2>✨ Welcome ✨</h2>
+      <p>Enter your name to continue</p>
+      <br>
+
+      <input type="text" id="username" placeholder="Enter your name">
+
+      <button onclick="startWishing()">
+        Enter ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- Wishing Content -->
+  <div class="container hidden" id="wishPage">
+
+    <h1>🎉 Special Wishes 🎉</h1>
+
+    <h2 id="wishTitle"></h2>
+
+    <p>
+      May your life be filled with happiness,
+      success and beautiful moments! ❤️
+    </p>
+
+    <h1>🌹✨🎁</h1>
+
+  </div>
+
+  <script>
+
+    function startWishing() {
+
+      let name = document.getElementById("username").value.trim();
+
+      if (name === "") {
+        alert("Please enter your name!");
+        return;
+      }
+
+      document.getElementById("popup").style.display = "none";
+
+      document.getElementById("wishPage").classList.remove("hidden");
+
+      document.getElementById("wishTitle").innerText =
+        "Happy Wishes, " + name + "! ❤️";
+
+    }
+
+    document.getElementById("username").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        startWishing();
+      }
+    });
+
+  </script>
+
+</body>
+
+</html>
